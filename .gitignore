@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fonts
+app/fonts/InterVariable.woff2
+app/fonts/InterVariable-Italic.woff2

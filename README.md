@@ -29,10 +29,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Fonts
 
+The site uses [Inter](https://rsms.me/inter/) variable fonts, subset to Latin characters. To regenerate the subsets, install [fonttools](https://github.com/fonttools/fonttools) with `pip install "fonttools[woff]"`, put `InterVariable.woff2` and `InterVariable-Italic.woff2` in `app/fonts`, and run:
+
 ```sh
-pyftsubset \
-    {$input} \
-    --flavor="woff2" \
-    --layout-features="aalt,calt,case,ccmp,cpsp,cv01,cv02,cv03,cv04,cv05,cv06,cv07,cv08,cv09,cv10,cv11,dlig,dnom,frac,kern,locl,mark,numr,ordn,pnum,salt,sinf,ss01,ss02,ss03,ss04,subs,sups,tnum,zero" \
-    --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+for font in InterVariable InterVariable-Italic; do
+    pyftsubset "app/fonts/$font.woff2" \
+        --output-file="app/fonts/$font.subset.woff2" \
+        --flavor="woff2" \
+        --layout-features="*" \
+        --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+done
 ```
