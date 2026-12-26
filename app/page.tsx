@@ -43,6 +43,8 @@ export default function Home() {
 						<Image
 							src={memoji}
 							alt="Avatar"
+							sizes="7rem"
+							preload
 							className="rounded-full object-cover"
 						/>
 					</div>
