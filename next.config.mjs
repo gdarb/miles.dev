@@ -6,12 +6,16 @@ const nextConfig = {
 				source: "/(.*)",
 				headers: [
 					{
-						key: "X-Content-Type-Options",
-						value: "nosniff",
+						key: "Cross-Origin-Opener-Policy",
+						value: "same-origin",
 					},
 					{
-						key: "X-XSS-Protection",
-						value: "1; mode=block",
+						key: "Cross-Origin-Resource-Policy",
+						value: "same-origin",
+					},
+					{
+						key: "X-Content-Type-Options",
+						value: "nosniff",
 					},
 					{
 						key: "X-Frame-Options",
@@ -23,7 +27,7 @@ const nextConfig = {
 					},
 					{
 						key: "Permissions-Policy",
-						value: "accelerometer=(); camera=(); geolocation=(); gyroscope=(); magnetometer=(); microphone=(); payment=(); usb=()",
+						value: "accelerometer=(), bluetooth=(), camera=(), clipboard-read=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), local-network=(), loopback-network=(), magnetometer=(), microphone=(), payment=(), serial=(), usb=()",
 					},
 					{
 						key: "Report-To",
@@ -32,6 +36,10 @@ const nextConfig = {
 					{
 						key: "NEL",
 						value: `{"report_to":"default","max_age":31536000,"include_subdomains":true}`,
+					},
+					{
+						key: "Reporting-Endpoints",
+						value: `default="https://gdarb.report-uri.com/a/d/g"`,
 					},
 				],
 			},
